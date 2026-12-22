@@ -50,6 +50,7 @@ class MarketOrder:
     side: Side
     qty: int
     created_at: datetime
+    tag: str = ""
 
     def __post_init__(self) -> None:
         _check_qty(self.qty)
@@ -64,6 +65,7 @@ class LimitOrder:
     qty: int
     limit_price: float
     created_at: datetime
+    tag: str = ""
 
     def __post_init__(self) -> None:
         _check_qty(self.qty)

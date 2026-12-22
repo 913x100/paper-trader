@@ -17,13 +17,21 @@ class Intent:
     side: Side
     qty: int
     limit_price: float | None = None
+    tag: str = ""
+    """Carried onto the order, e.g. why a position is being exited."""
+
+
+@dataclass(frozen=True, slots=True)
+class Holding:
+    qty: int
+    avg_cost: float
 
 
 @dataclass(frozen=True, slots=True)
 class StrategyContext:
     history: Mapping[Symbol, Sequence[Bar]]
     """Bars up to and including the current one, oldest first."""
-    positions: Mapping[Symbol, int]
+    positions: Mapping[Symbol, Holding]
     cash: float
 
 

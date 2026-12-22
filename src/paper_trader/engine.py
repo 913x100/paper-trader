@@ -35,7 +35,7 @@ from paper_trader.domain import (
     Symbol,
 )
 from paper_trader.ledger import Ledger
-from paper_trader.strategy import Intent, Strategy, StrategyContext
+from paper_trader.strategy import Holding, Intent, Strategy, StrategyContext
 
 
 class OrderQueue(Protocol):
@@ -148,7 +148,7 @@ async def run(
                 )
                 ctx = StrategyContext(
                     history=history,
-                    positions={s: p.qty for s, p in ledger.positions.items()},
+                    positions={s: Holding(p.qty, p.avg_cost) for s, p in ledger.positions.items()},
                     cash=ledger.cash,
                 )
                 open_slots = account.max_positions - len(ledger.positions)
@@ -172,9 +172,18 @@ async def run(
 def _to_order(intent: Intent, account_id: AccountId, order_id: str, snapshot: Snapshot) -> Order:
     ts = _snapshot_ts(snapshot)
     if intent.limit_price is None:
-        return MarketOrder(order_id, account_id, intent.symbol, intent.side, intent.qty, ts)
+        return MarketOrder(
+            order_id, account_id, intent.symbol, intent.side, intent.qty, ts, intent.tag
+        )
     return LimitOrder(
-        order_id, account_id, intent.symbol, intent.side, intent.qty, intent.limit_price, ts
+        order_id,
+        account_id,
+        intent.symbol,
+        intent.side,
+        intent.qty,
+        intent.limit_price,
+        ts,
+        intent.tag,
     )
 
 
