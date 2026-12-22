@@ -1,0 +1,25 @@
+# Three accounts trade the same synthetic market with different rules.
+seed: 7
+data:
+  synthetic: {symbols: [AAA, BBB, CCC, DDD], steps: 500}
+broker: {slippage_bps: 5, commission_bps: 10, lot_size: 100}
+workers: 4
+accounts:
+  - id: trend
+    cash: 100000
+    max_positions: 3
+    rule: {type: sma_cross, fast: 10, slow: 30}
+    allocation: 0.25
+    exits: {stop_loss: 0.05, trailing_stop: 0.10, max_bars: 40}
+  - id: breakout
+    cash: 100000
+    max_positions: 3
+    rule: {type: breakout, entry_lookback: 20, exit_lookback: 10}
+    allocation: 0.25
+    exits: {stop_loss: 0.07, trailing_stop: 0.12, max_bars: null}
+  - id: fast-trend
+    cash: 100000
+    max_positions: 4
+    rule: {type: sma_cross, fast: 5, slow: 15}
+    allocation: 0.2
+    exits: {stop_loss: 0.03, trailing_stop: 0.06, max_bars: 10}

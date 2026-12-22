@@ -5,10 +5,16 @@ description = "A deterministic multi-account paper-trading engine with a simulat
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = ["pyyaml>=6", "rich>=13"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.9"]
+
+[project.scripts]
+paper-trader = "paper_trader.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.8", "pyright>=1.1.390"]
+dev = ["pytest>=8", "ruff>=0.8", "pyright>=1.1.390", "types-PyYAML", "matplotlib>=3.9"]
 
 [build-system]
 requires = ["hatchling"]
