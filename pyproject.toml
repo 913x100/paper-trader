@@ -1,6 +1,6 @@
 [project]
 name = "paper-trader"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "A deterministic multi-account paper-trading engine with a simulated broker."
 readme = "README.md"
 license = "MIT"
